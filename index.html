@@ -24,7 +24,17 @@
       --slate-dark: #0f172a;
     }
     
-    body { font-family: 'Inter', sans-serif; color: #334155; overflow-x: hidden; text-align: center; }
+    /* Evita que animaciones o elementos anchos desplacen toda la página en móvil. */
+    html, body {
+      width: 100%;
+      max-width: 100%;
+      overflow-x: hidden;
+    }
+    @supports (overflow: clip) {
+      html, body { overflow-x: clip; }
+    }
+    body { margin: 0; font-family: 'Inter', sans-serif; color: #334155; text-align: center; }
+    img, iframe { max-width: 100%; }
     h1, h2, h3, h4, .font-heading { font-family: 'Montserrat', sans-serif; text-align: center; }
     
     /* --- BOTONES PROFESIONALES ADAPTABLES --- */
@@ -62,7 +72,10 @@
     .float-waze { background-color: #33CCFF; }
 
     /* --- LOGOS UNA SOLA LINEA --- */
-    .logos-wrapper { width: 100%; overflow-x: auto; scrollbar-width: none; }
+    .logos-wrapper {
+        width: 100%; max-width: 100%; overflow-x: auto; scrollbar-width: none;
+        overscroll-behavior-inline: contain; -webkit-overflow-scrolling: touch;
+    }
     .logos-wrapper::-webkit-scrollbar { display: none; }
     .logos-linea-unica {
         display: flex; flex-wrap: nowrap; justify-content: center; align-items: center;
@@ -72,7 +85,7 @@
 
     /* --- GALERÍA GRID FORZADO --- */
     .galeria-grid-final {
-        display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 20px;
+        display: grid; grid-template-columns: repeat(auto-fill, minmax(min(280px, 100%), 1fr)); gap: 20px;
     }
     .galeria-box {
         width: 100%; height: 250px; border-radius: 15px; overflow: hidden; border: 1px solid #e2e8f0;
@@ -90,6 +103,71 @@
     .video-mask { border-radius: 20px; overflow: hidden; box-shadow: 0 20px 40px rgba(0,0,0,0.4); background: black; }
     .video-container-169 { position: relative; padding-bottom: 56.25%; height: 0; overflow: hidden; border-radius: 12px; background: #000; }
     .video-container-169 iframe { position: absolute; top: 0; left: 0; width: 100%; height: 100%; }
+
+    /* Ajustes discretos para pantallas pequeñas. */
+    @media (max-width: 640px) {
+      .header-container {
+        padding-left: 16px !important;
+        padding-right: 16px !important;
+        gap: 10px;
+      }
+      .logo-container {
+        min-width: 0;
+        flex: 0 1 auto !important;
+      }
+      .logo-container img {
+        width: auto;
+        height: auto !important;
+        max-width: 140px;
+        max-height: 90px;
+      }
+      header .flex.items-center.gap-4 {
+        min-width: 0;
+        gap: 0;
+        flex-shrink: 0;
+      }
+      header .btn {
+        width: auto !important;
+        max-width: none;
+        padding: 8px 12px !important;
+        font-size: 9px;
+        letter-spacing: 0.5px;
+        white-space: nowrap;
+      }
+      /* Mantiene estable la altura del header al cruzar el punto de scroll. */
+      header.header-small .header-container {
+        height: 7rem;
+      }
+      header.header-small .logo-container img {
+        width: auto;
+        height: auto !important;
+        max-width: 140px;
+        max-height: 90px;
+      }
+
+      /* AOS conserva el fundido, pero sin traslados laterales que ensanchen el lienzo. */
+      [data-aos] {
+        transform: none !important;
+      }
+
+      .grid > * { min-width: 0; }
+      #inicio .max-w-4xl,
+      #tienda-destacada .flex > div {
+        width: 100%;
+        min-width: 0;
+      }
+      .video-mask {
+        width: min(300px, 100%) !important;
+        height: auto !important;
+        aspect-ratio: 300 / 530;
+      }
+    }
+
+    @media (max-width: 380px) {
+      #inicio h1 { font-size: clamp(2.15rem, 12vw, 3rem); }
+      section h2 { font-size: clamp(1.75rem, 9vw, 2.25rem); }
+      h1, h2, h3, h4, p { overflow-wrap: break-word; }
+    }
   </style>
 </head>
 <body class="bg-slate-50">
