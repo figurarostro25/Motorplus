@@ -180,12 +180,21 @@
     @keyframes holiday-snow { to { transform:translate3d(0,190px,0); } }
     .holiday-part { position:absolute; top:-52px; display:block; width:38px; height:44px; opacity:.76; filter:drop-shadow(0 2px 4px rgba(2,6,23,.36)); animation:holiday-fall linear forwards; }
     .holiday-part svg { display:block; width:100%; height:100%; }
-    .holiday-part.oil { color:#dc2626; } .holiday-part.gallon { color:#1e40af; } .holiday-part.filter { color:#475569; } .holiday-part.brakes { color:#b45309; } .holiday-part.belt { color:#1f2937; } .holiday-part.pulley { color:#64748b; } .holiday-part.ornament { color:#b91c1c; }
-    .holiday-part.brand { width:58px; height:38px; padding:4px; box-sizing:border-box; opacity:.78; background:rgba(255,255,255,.94); border:1px solid rgba(255,255,255,.8); border-radius:9px; box-shadow:0 3px 10px rgba(15,23,42,.26); }
+    .holiday-part.oil { color:#dc2626; } .holiday-part.barrel { color:#1e40af; } .holiday-part.gallon { color:#1e40af; } .holiday-part.filter { color:#475569; } .holiday-part.brakes { color:#b45309; } .holiday-part.belt { color:#1f2937; } .holiday-part.pulley { color:#64748b; } .holiday-part.ornament { color:#b91c1c; }
+    .holiday-part.brand { width:62px; height:64px; opacity:1; filter:drop-shadow(0 3px 5px rgba(2,6,23,.38)); }
+    .gift-box { position:absolute; left:5px; right:5px; top:15px; bottom:3px; border:1px solid rgba(255,255,255,.95); border-radius:7px; background:linear-gradient(145deg,#fff 0%,#f1f5f9 52%,#dbe4ee 100%); box-shadow:inset 0 1px 3px rgba(255,255,255,.95),0 2px 4px rgba(15,23,42,.2); }
+    .gift-ribbon-v,.gift-ribbon-h { position:absolute; z-index:2; display:block; background:linear-gradient(90deg,color-mix(in srgb,var(--gift-ribbon) 70%,#fff),var(--gift-ribbon) 45%,color-mix(in srgb,var(--gift-ribbon) 72%,#111)); box-shadow:0 0 2px rgba(0,0,0,.18); }
+    .gift-ribbon-v { width:8px; top:0; bottom:0; left:calc(50% - 4px); }
+    .gift-ribbon-h { height:6px; left:0; right:0; top:11px; }
+    .gift-bow-loop { position:absolute; z-index:3; top:-9px; width:13px; height:9px; border:3px solid var(--gift-ribbon); border-radius:80% 25% 80% 25%; background:linear-gradient(135deg,#fff8,#0001); }
+    .gift-bow-loop.left { left:calc(50% - 14px); transform:rotate(22deg); }
+    .gift-bow-loop.right { right:calc(50% - 14px); transform:scaleX(-1) rotate(22deg); }
+    .gift-knot { position:absolute; z-index:4; top:-3px; left:calc(50% - 4px); width:8px; height:7px; border-radius:3px; background:linear-gradient(135deg,color-mix(in srgb,var(--gift-ribbon) 65%,#fff),var(--gift-ribbon)); box-shadow:0 1px 2px #0005; }
+    .holiday-part.brand img.gift-logo { position:absolute; z-index:3; left:9px; right:9px; top:24px; width:calc(100% - 18px); height:23px; padding:2px; box-sizing:border-box; object-fit:contain; background:rgba(255,255,255,.97); border-radius:3px; }
     .holiday-part.product-photo { width:44px; height:44px; padding:3px; box-sizing:border-box; background:#fff; border:1px solid rgba(255,255,255,.8); border-radius:50%; opacity:.82; box-shadow:0 3px 10px rgba(15,23,42,.24); }
-    .holiday-part.brand img,.holiday-part.product-photo img { display:block; width:100%; height:100%; object-fit:contain; }
+    .holiday-part.product-photo img { display:block; width:100%; height:100%; object-fit:contain; }
     @keyframes holiday-fall { 0% { transform:translate3d(0,-5vh,0) rotate(-14deg); } 100% { transform:translate3d(22px,112vh,0) rotate(300deg); } }
-    @media (max-width:640px) { .holiday-rain::before { opacity:.38; background-size:175px 175px; } .holiday-part { width:29px; height:34px; opacity:.72; } .holiday-part.brand { width:46px; height:30px; padding:3px; } .holiday-part.product-photo { width:36px; height:36px; } .holiday-hat { width:40px; height:32px; top:-2px; left:3%; } }
+    @media (max-width:640px) { .holiday-rain::before { opacity:.38; background-size:175px 175px; } .holiday-part { width:29px; height:34px; opacity:.72; } .holiday-part.brand { width:54px; height:56px; } .holiday-part.product-photo { width:36px; height:36px; } .holiday-hat { width:40px; height:32px; top:-2px; left:3%; } }
     @media (prefers-reduced-motion:reduce) { .holiday-rain { display:none !important; } }
   </style>
 </head>
@@ -516,10 +525,10 @@
       rain.setAttribute("aria-hidden","true");
       document.body.appendChild(rain);
       const productIcons = [
-        {type:"belt",svg:'<svg viewBox="0 0 48 48" aria-hidden="true"><defs><linearGradient id="belt-metal" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#596273"/><stop offset=".42" stop-color="#151b25"/><stop offset=".72" stop-color="#343c49"/><stop offset="1" stop-color="#090d13"/></linearGradient></defs><path d="M24 5C35 5 43 13 43 24S35 43 24 43 5 35 5 24 13 5 24 5Zm0 7C17 12 12 17 12 24s5 12 12 12 12-5 12-12-5-12-12-12Z" fill="url(#belt-metal)" fill-rule="evenodd" stroke="#b8c1cc" stroke-width="1.5"/><path d="M11 17h5m-5 5h4m-4 5h4m18-10h4m-4 5h5m-5 5h4" stroke="#d8dee8" stroke-opacity=".72" stroke-width="1"/></svg>'},
+        {type:"belt",svg:'<svg viewBox="0 0 64 48" aria-hidden="true"><defs><linearGradient id="belt-metal" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#667085"/><stop offset=".25" stop-color="#171c25"/><stop offset=".7" stop-color="#303846"/><stop offset="1" stop-color="#090d13"/></linearGradient></defs><path d="M10 9C21 3 43 3 54 9c8 4 8 26 0 30-11 6-33 6-44 0-8-4-8-26 0-30Zm5 7c-4 3-4 13 0 16 8 4 26 4 34 0 4-3 4-13 0-16-8-4-26-4-34 0Z" fill="url(#belt-metal)" fill-rule="evenodd" stroke="#cbd5e1" stroke-width="1.4"/><path d="M14 12c10-4 26-4 36 0M14 36c10 4 26 4 36 0" fill="none" stroke="#f8fafc" stroke-opacity=".65" stroke-width="1.3"/><path d="M20 9v5m7-6v5m7-5v5m7-4v5m-21 20v5m7-4v5m7-5v5m7-5v5" stroke="#dbe4ed" stroke-opacity=".68" stroke-width="1"/></svg>'},
         {type:"pulley",svg:'<svg viewBox="0 0 48 48" aria-hidden="true"><defs><radialGradient id="pulley-steel"><stop stop-color="#f8fafc"/><stop offset=".35" stop-color="#94a3b8"/><stop offset=".58" stop-color="#e2e8f0"/><stop offset="1" stop-color="#475569"/></radialGradient></defs><circle cx="24" cy="24" r="19" fill="url(#pulley-steel)" stroke="#f8fafc" stroke-width="1.5"/><circle cx="24" cy="24" r="8" fill="#263241" stroke="#dbe4ed" stroke-width="2"/><circle cx="24" cy="24" r="3" fill="#cbd5e1"/><circle cx="24" cy="12" r="1.7" fill="#364152"/><circle cx="35" cy="20" r="1.7" fill="#364152"/><circle cx="31" cy="34" r="1.7" fill="#364152"/><circle cx="16" cy="34" r="1.7" fill="#364152"/><circle cx="13" cy="20" r="1.7" fill="#364152"/></svg>'},
         {type:"ornament",svg:'<svg viewBox="0 0 48 48" aria-hidden="true"><defs><radialGradient id="bauble" cx=".32" cy=".25"><stop stop-color="#ffccd0"/><stop offset=".25" stop-color="#ef4444"/><stop offset=".72" stop-color="#b91c1c"/><stop offset="1" stop-color="#701515"/></radialGradient></defs><path d="M23 5h3v7h-3z" fill="#d4a34c"/><path d="M21 8h7v4h-7z" rx="1" fill="#f1c66d"/><circle cx="24.5" cy="29" r="15" fill="url(#bauble)" stroke="#fca5a5" stroke-width="1"/><ellipse cx="19" cy="20" rx="3" ry="6" fill="#fff" opacity=".35"/></svg>'},
-        {type:"product-photo",src:"filtros-hd.jpg"},
+        {type:"barrel",svg:'<svg viewBox="0 0 48 56" aria-hidden="true"><defs><linearGradient id="barrel-blue" x1="0" y1="0" x2="1" y2="0"><stop stop-color="#12336f"/><stop offset=".22" stop-color="#2563eb"/><stop offset=".48" stop-color="#60a5fa"/><stop offset=".72" stop-color="#1d4ed8"/><stop offset="1" stop-color="#102a56"/></linearGradient></defs><path d="M9 8Q24 2 39 8l3 39q-18 8-36 0z" fill="url(#barrel-blue)" stroke="#dbeafe" stroke-width="1.5"/><ellipse cx="24" cy="8" rx="15" ry="5" fill="#60a5fa" stroke="#dbeafe" stroke-width="1.5"/><path d="M7 19q17 6 34 0M8 39q16 6 33 0" fill="none" stroke="#e2e8f0" stroke-width="3"/><path d="M11 21q13 4 26 0m-25 16q12 4 24 0" fill="none" stroke="#64748b" stroke-opacity=".65" stroke-width="1"/><ellipse cx="24" cy="8" rx="4" ry="1.5" fill="#0f172a"/></svg>'},        {type:"product-photo",src:"filtros-hd.jpg"},
         {type:"oil",svg:'<svg viewBox="0 0 48 48" aria-hidden="true"><path d="M18 5h12v7l5 5v24H13V17l5-5z" fill="currentColor" stroke="#fff" stroke-width="2" stroke-linejoin="round"/><path d="M20 5h8v5h-8zM16 23h16v9H16z" fill="#fff" opacity=".92"/></svg>'},
         {type:"brakes",svg:'<svg viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="19" fill="url(#pulley-steel)" stroke="#fff" stroke-width="2"/><circle cx="24" cy="24" r="7" fill="#253041"/><circle cx="24" cy="12" r="1.5" fill="#364152"/><circle cx="35" cy="22" r="1.5" fill="#364152"/><circle cx="31" cy="34" r="1.5" fill="#364152"/><circle cx="16" cy="34" r="1.5" fill="#364152"/><circle cx="13" cy="22" r="1.5" fill="#364152"/></svg>'},
         {type:"brand",src:"napa-logo.png"},{type:"brand",src:"cepsa-logo.png"},{type:"brand",src:"allison-logo.png"},{type:"brand",src:"cummins-logo.png"},{type:"brand",src:"gates-logo.png"},{type:"brand",src:"caterpillar-logo.png"},{type:"brand",src:"mercedes-benz-logo.png"},{type:"brand",src:"freightliner-logo.png"}
@@ -530,7 +539,14 @@
         const product=productIcons[Math.floor(Math.random()*productIcons.length)];
         const item=document.createElement("span");
         item.className="holiday-part "+product.type;
-        if(product.src){const logo=document.createElement("img");logo.src=product.src;logo.alt="";item.appendChild(logo);}else{item.innerHTML=product.svg;}
+        if(product.type==="brand"){
+          const box=document.createElement("span"); box.className="gift-box";
+          ["gift-ribbon-v","gift-ribbon-h","gift-bow-loop left","gift-bow-loop right","gift-knot"].forEach(part=>{const detail=document.createElement("span");detail.className=part;box.appendChild(detail);});
+          item.appendChild(box);
+          const logo=document.createElement("img"); logo.className="gift-logo"; logo.src=product.src; logo.alt=""; item.appendChild(logo);
+          const giftColors=["#dc2626","#d4a017","#2563eb","#15803d"];
+          item.style.setProperty("--gift-ribbon",giftColors[Math.floor(Math.random()*giftColors.length)]);
+        }else if(product.src){const logo=document.createElement("img");logo.src=product.src;logo.alt="";item.appendChild(logo);}else{item.innerHTML=product.svg;}
         // Las piezas decoran los laterales para mantener libre el mensaje principal.
         const leftSide=Math.random()<.5;
         item.style.left=(leftSide ? 4+Math.random()*14 : 82+Math.random()*14)+"%";
