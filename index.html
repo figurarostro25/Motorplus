@@ -168,6 +168,21 @@
       section h2 { font-size: clamp(1.75rem, 9vw, 2.25rem); }
       h1, h2, h3, h4, p { overflow-wrap: break-word; }
     }
+  
+    /* --- DETALLE NAVIDEÑO MOTOR PLUS (solo del 1 al 31 de diciembre) --- */
+    .holiday-logo { position: relative; }
+    .holiday-hat { display:none; position:absolute; width:34px; height:28px; top:1px; right:18%; transform:rotate(16deg); z-index:2; pointer-events:none; background:radial-gradient(circle at 29px 2px,#fff 0 4px,transparent 4.5px); }
+    .holiday-active .holiday-hat { display:block; }
+    .holiday-hat::before { content:""; position:absolute; left:7px; top:0; width:0; height:0; border-left:2px solid transparent; border-right:22px solid transparent; border-bottom:21px solid #dc2626; transform:rotate(10deg); }
+    .holiday-hat::after { content:""; position:absolute; left:5px; top:17px; width:26px; height:7px; border-radius:5px; background:#fff; box-shadow:0 1px 2px rgba(15,23,42,.22); }
+    .holiday-rain { position:fixed; inset:0; z-index:30; overflow:hidden; pointer-events:none; contain:strict; }
+    .holiday-part { position:absolute; top:-52px; display:block; width:32px; height:38px; opacity:.48; filter:drop-shadow(0 2px 2px rgba(15,23,42,.18)); animation:holiday-fall linear forwards; }
+    .holiday-part svg { display:block; width:100%; height:100%; }
+    .holiday-part.oil { color:#dc2626; } .holiday-part.gallon { color:#1e40af; } .holiday-part.filter { color:#475569; } .holiday-part.brakes { color:#b45309; }
+    @keyframes holiday-fall { 0% { transform:translate3d(0,-5vh,0) rotate(-18deg); } 100% { transform:translate3d(28px,112vh,0) rotate(340deg); } }
+    @media (max-width:640px) { .holiday-part { width:25px; height:30px; opacity:.38; } .holiday-hat { right:16%; transform:scale(.85) rotate(16deg); transform-origin:top right; } }
+    @media (prefers-reduced-motion:reduce) { .holiday-rain { display:none !important; } }
+
   </style>
 </head>
 <body class="bg-slate-50">
@@ -191,8 +206,9 @@
 
   <header id="main-header" class="bg-white sticky top-0 z-40 border-b border-slate-200 shadow-xl">
     <div class="max-w-7xl mx-auto px-6 h-28 flex items-center justify-between header-container transition-all">
-      <a href="#inicio" class="logo-container block py-2 flex-shrink-0">
+      <a href="#inicio" class="logo-container block py-2 flex-shrink-0 holiday-logo">
         <img src="motor_plus_logo_grande.png" alt="Motor Plus Logo" style="height: 90px; transition: 0.4s;">
+        <span class="holiday-hat" aria-hidden="true"></span>
       </a>
 
       <nav class="hidden xl:flex items-center gap-8 text-xs font-bold text-slate-700 uppercase tracking-widest ml-auto mr-8 font-heading">
@@ -480,6 +496,44 @@
         const header = document.getElementById('main-header');
         header.classList.toggle('header-small', window.scrollY > 50);
     });
+
+    // Efecto de temporada: fecha de Panamá, del 1 al 31 de diciembre.
+    (() => {
+      const nowInPanama = () => {
+        const parts = new Intl.DateTimeFormat("en-US", {timeZone:"America/Panama",month:"numeric",day:"numeric"}).formatToParts(new Date());
+        const month = Number(parts.find(part => part.type === "month").value);
+        const day = Number(parts.find(part => part.type === "day").value);
+        return month === 12 && day >= 1 && day <= 31;
+      };
+      if (!nowInPanama()) return;
+      document.body.classList.add("holiday-active");
+      const rain = document.createElement("div");
+      rain.className = "holiday-rain";
+      rain.setAttribute("aria-hidden","true");
+      document.body.appendChild(rain);
+      const productIcons = [
+        {type:"oil",svg:'<svg viewBox="0 0 48 48" aria-hidden="true"><path d="M18 5h12v7l5 5v24H13V17l5-5z" fill="currentColor" stroke="#fff" stroke-width="2" stroke-linejoin="round"/><path d="M20 5h8v5h-8zM16 23h16v9H16z" fill="#fff" opacity=".92"/><path d="M18 27h12" stroke="currentColor" stroke-width="2"/></svg>'},
+        {type:"gallon",svg:'<svg viewBox="0 0 48 48" aria-hidden="true"><path d="M17 7h12l3 7h5v27H12V17l5-4z" fill="currentColor" stroke="#fff" stroke-width="2" stroke-linejoin="round"/><path d="M20 7h7v5h-7zM17 22h15v10H17z" fill="#fff" opacity=".92"/><path d="M20 26h9" stroke="currentColor" stroke-width="2"/></svg>'},
+        {type:"filter",svg:'<svg viewBox="0 0 48 48" aria-hidden="true"><path d="M16 8h16l3 5v25l-3 4H16l-3-4V13z" fill="currentColor" stroke="#fff" stroke-width="2" stroke-linejoin="round"/><path d="M17 18h14M16 23h16M16 28h16M17 33h14" stroke="#fff" stroke-width="1.5" opacity=".9"/><path d="M20 8V5h8v3" fill="none" stroke="currentColor" stroke-width="2"/></svg>'},
+        {type:"brakes",svg:'<svg viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="25" r="17" fill="currentColor" stroke="#fff" stroke-width="2"/><circle cx="24" cy="25" r="7" fill="#fff"/><circle cx="24" cy="25" r="3" fill="currentColor"/><circle cx="24" cy="13" r="1.5" fill="#fff"/><circle cx="34" cy="21" r="1.5" fill="#fff"/><circle cx="30" cy="35" r="1.5" fill="#fff"/><circle cx="17" cy="34" r="1.5" fill="#fff"/><circle cx="14" cy="21" r="1.5" fill="#fff"/></svg>'}
+      ];
+      let rainTimer;
+      const dropPart = (left,delay) => {
+        if (!nowInPanama()) { window.clearInterval(rainTimer); rain.remove(); document.body.classList.remove("holiday-active"); return; }
+        const product=productIcons[Math.floor(Math.random()*productIcons.length)];
+        const item=document.createElement("span");
+        item.className="holiday-part "+product.type;
+        item.innerHTML=product.svg;
+        item.style.left=left+"%";
+        item.style.animationDuration=(13+Math.random()*7)+"s";
+        item.style.animationDelay=delay+"s";
+        rain.appendChild(item);
+        item.addEventListener("animationend",()=>item.remove(),{once:true});
+      };
+      for(let i=0;i<10;i++) dropPart(Math.random()*96,-Math.random()*16);
+      rainTimer=window.setInterval(()=>dropPart(Math.random()*96,0),1400);
+    })();
+
   </script>
 </body>
 </html>
